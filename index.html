@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ARQVIS | Arquitectura • Diseño • Construcción de Lujo</title>
+    
+    <!-- Meta descripción para SEO -->
+    <meta name="description" content="ARQVIS es un estudio de arquitectura de lujo especializado en construcción, remodelación y diseño inmersivo contemporáneo. Espacios atemporales creados con precisión técnica y estética premium." />
+    
+    <!-- Google Fonts: Montserrat (Display de lujo) e Inter (Lectura ultra-legible) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+    
+    <!-- Hoja de Estilos del Sistema de Diseño (Atelier Noir) -->
+    <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+    <!-- 1. Loader con Progreso Asíncrono de Frames (Regla Crítica) -->
+    <div id="loader">
+        <h2 class="loader-title">ARQVIS</h2>
+        <div class="loader-bar-wrap">
+            <div class="loader-bar"></div>
+        </div>
+        <div class="loader-percentage">0% CARGADO</div>
+    </div>
+
+    <!-- 2. Header Fijo y Minimalista (Estilo Blueprint) -->
+    <nav class="header-nav">
+        <div class="header-container">
+            <a href="#" id="nav-logo-link">
+                <!-- Usamos la imagen original como logotipo de alta definición -->
+                <img src="ARQVIS-Imagen Portada-4K.png" alt="ARQVIS Logo" class="logo-img">
+            </a>
+            <div class="menu-links">
+                <a class="menu-link" href="#hero">INICIO</a>
+                <a class="menu-link" href="#servicios" data-drawer="drawer-servicios">QUÉ HACEMOS</a>
+                <a class="menu-link" href="#proceso" data-drawer="drawer-proceso">PROCESO</a>
+                <a class="menu-link" href="#legado" data-drawer="drawer-stats">ESTADÍSTICAS</a>
+                <a class="menu-link" href="#contacto" data-drawer="drawer-contacto">CONTACTO</a>
+            </div>
+            <!-- Hamburger para móvil -->
+            <button class="menu-hamburger" id="menu-hamburger" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a class="mobile-menu-link" href="#hero">INICIO</a>
+        <a class="mobile-menu-link" href="#servicios">QUÉ HACEMOS</a>
+        <a class="mobile-menu-link" href="#proceso">PROCESO</a>
+        <a class="mobile-menu-link" href="#legado">ESTADÍSTICAS</a>
+        <a class="mobile-menu-link" href="#contacto">CONTACTO</a>
+    </div>
+
+    <!-- 3. Hero Section Independiente (100vh) -->
+    <section id="hero">
+        <div class="hero-content">
+            <span class="hero-label">Construcción • Remodelación • Diseño</span>
+            <h1 class="hero-title">ARQVIS</h1>
+            <p class="hero-subtitle">Con más de veinte años de experiencia, creamos espacios que transforman la manera de vivir. Arquitectura atemporal con precisión técnica y estética premium.</p>
+        </div>
+    </section>
+
+    <!-- 4. Canvas Sticky para Animación Controlada por Scroll (Regla del Canvas) -->
+    <div class="canvas-wrap">
+        <canvas id="product-canvas"></canvas>
+    </div>
+
+    <!-- 5. Overlay Oscuro Dinámico para Contraste -->
+    <div id="dark-overlay"></div>
+
+    <!-- 6. Marquee Tipográfico Gigante en Movimiento (Regla de Marquee) -->
+    <div class="marquee-wrap">
+        <div class="marquee-text">ARQVIS • CONSTRUCCIÓN • REMODELACIÓN • DISEÑO • ARQUITECTURA DE LUJO • </div>
+    </div>
+
+    <!-- 7. Contenedor de Scroll con Secciones -->
+    <main id="scroll-container">
+        
+        <!-- Sección QUÉ HACEMOS - Título -->
+        <section class="scroll-section section-header-block" id="servicios" data-animation="fade-up">
+            <div class="section-content align-center">
+                <span class="section-label">Nuestros Servicios</span>
+                <h2 class="section-title">Qué Hacemos</h2>
+                <div class="section-divider">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" fill="var(--primary)"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 1: Construcción -->
+        <section class="scroll-section" id="construccion" data-animation="slide-left">
+            <div class="section-content align-left">
+                <span class="section-label">01 / Construcción</span>
+                <h2 class="section-title">Construcción</h2>
+                <p class="section-text">
+                    Con más de veinte años de experiencia, contamos con personal altamente calificado para la gestión y desarrollo de proyectos de cualquier magnitud. Desde residencias exclusivas hasta desarrollos comerciales, cada obra refleja nuestro compromiso con la excelencia constructiva y los más altos estándares de calidad.
+                </p>
+                <a href="#proceso" class="section-cta">Conocer Nuestro Proceso</a>
+            </div>
+        </section>
+
+        <!-- Sección 2: Remodelación -->
+        <section class="scroll-section" id="remodelacion" data-animation="slide-right">
+            <div class="section-content align-right">
+                <span class="section-label">02 / Remodelación</span>
+                <h2 class="section-title">Remodelación</h2>
+                <p class="section-text">
+                    Creemos que un espacio puede recobrar vida con una remodelación sabiendo aprovechar los recursos con los que se cuenta. Transformamos ambientes existentes en espacios renovados que responden a las necesidades actuales sin perder la esencia original de cada proyecto.
+                </p>
+                <a href="#proceso" class="section-cta">Ver Proyectos</a>
+            </div>
+        </section>
+
+        <!-- Sección 3: Diseño -->
+        <section class="scroll-section" id="diseno" data-animation="scale-up">
+            <div class="section-content align-left">
+                <span class="section-label">03 / Diseño</span>
+                <h2 class="section-title">Diseño</h2>
+                <p class="section-text">
+                    Con la experiencia especializada en arquitectura de interiores, somos capaces de desarrollar proyectos vanguardistas enfocados en el diseño. Cada detalle es pensado para crear ambientes que inspiran, desde la selección de materiales hasta la iluminación y los acabados finales.
+                </p>
+                <a href="#proceso" class="section-cta">Explorar Diseños</a>
+            </div>
+        </section>
+
+        <!-- Sección: Nuestro Proceso -->
+        <section class="scroll-section section-proceso" id="proceso" data-animation="fade-up">
+            <div class="section-content align-center">
+                <span class="section-label">Cómo Trabajamos</span>
+                <h2 class="section-title">Nuestro Proceso</h2>
+                <div class="section-divider">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" fill="var(--primary)"/></svg>
+                </div>
+
+                <div class="proceso-steps">
+                    <div class="proceso-step" id="step-1" data-step="1">
+                        <div class="step-number">01</div>
+                        <h3 class="step-title">Cita y Acuerdo</h3>
+                        <div class="step-line"></div>
+                        <p class="step-text">A través de nuestro correo de contacto o línea telefónica, puedes dejar tus datos o preguntas y nos comunicaremos contigo en un máximo de 3 días hábiles para platicar tus necesidades y agendar una cita.</p>
+                    </div>
+                    <div class="proceso-step" id="step-2" data-step="2">
+                        <div class="step-number">02</div>
+                        <h3 class="step-title">Diseño / Look & Feel</h3>
+                        <div class="step-line"></div>
+                        <p class="step-text">A partir de las necesidades que nos plantean los clientes, generamos ideas y opciones tanto creativas como económicas para que se pueda visualizar de manera más concreta el proyecto.</p>
+                    </div>
+                    <div class="proceso-step" id="step-3" data-step="3">
+                        <div class="step-number">03</div>
+                        <h3 class="step-title">Ejecución</h3>
+                        <div class="step-line"></div>
+                        <p class="step-text">Una vez aprobado el proyecto, nuestro equipo de profesionales se encarga de llevar a cabo cada detalle con la precisión y calidad que nos caracteriza, asegurando resultados excepcionales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Estadísticas / Legado -->
+        <section class="scroll-section" id="legado" data-animation="rotate-in">
+            <div class="section-content align-right">
+                <span class="section-label">04 / Legado</span>
+                <h2 class="section-title">Nuestra Trayectoria</h2>
+                <p class="section-text">
+                    Con décadas de experiencia liderando proyectos residenciales y comerciales exclusivos, nuestro legado se consolida en estructuras que no solo responden al entorno, sino que definen nuevos estándares de diseño arquitectónico.
+                </p>
+                
+                <!-- Sección de Estadísticas con Contadores Animados -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-value="120" id="stat-proyectos">0+</div>
+                        <div class="stat-label">Obras Premium</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-value="25" id="stat-experiencia" data-decimals="0">0+</div>
+                        <div class="stat-label">Años de Trayectoria</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-value="45" id="stat-metros" data-decimals="0">0+</div>
+                        <div class="stat-label">Miles de m² Construidos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-value="98" id="stat-satisfaccion" data-decimals="0">0%</div>
+                        <div class="stat-label">Satisfacción del Cliente</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: CTA Final / Contacto -->
+        <section class="cta-persist" id="contacto">
+            <span class="section-label">Inicia una Conversación</span>
+            <h2 class="cta-title">Hagamos lo Extraordinario</h2>
+            <p class="cta-description">Déjanos tus datos o tus preguntas y nos comunicaremos contigo en un máximo de 3 días hábiles para platicar tus necesidades.</p>
+            <a href="mailto:contacto@arqvis.com" class="cta-mail">contacto@arqvis.com</a>
+            <div class="cta-social">
+                <a href="#" class="social-link" aria-label="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="WhatsApp">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================= -->
+    <!-- PANELES DRAWER (Se abren al hacer clic en menú) -->
+    <!-- ============================================= -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- Drawer: Servicios / Qué Hacemos -->
+    <div class="drawer" id="drawer-servicios">
+        <button class="drawer-close" aria-label="Cerrar">&times;</button>
+        <div class="drawer-content">
+            <span class="drawer-label">Nuestros Servicios</span>
+            <h2 class="drawer-title">Qué Hacemos</h2>
+            <div class="drawer-divider"></div>
+            
+            <div class="drawer-service">
+                <div class="drawer-service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><path d="M3 21h18M3 7v14M21 7v14M6 7V3h12v4M9 21v-4h6v4M9 11h.01M15 11h.01M9 15h.01M15 15h.01"/></svg>
+                </div>
+                <h3>Construcción</h3>
+                <p>Con más de veinte años de experiencia, contamos con personal altamente calificado para la gestión y desarrollo de proyectos de cualquier magnitud. Nuestro equipo se especializa en construcción residencial de lujo, desarrollos comerciales y proyectos de infraestructura premium.</p>
+            </div>
+
+            <div class="drawer-service">
+                <div class="drawer-service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3>Remodelación</h3>
+                <p>Creemos que un espacio puede recobrar vida con una remodelación sabiendo aprovechar los recursos con los que se cuenta. Transformamos ambientes existentes en espacios renovados que responden a las necesidades actuales sin perder la esencia original.</p>
+            </div>
+
+            <div class="drawer-service">
+                <div class="drawer-service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                </div>
+                <h3>Diseño</h3>
+                <p>Con la experiencia especializada en arquitectura de interiores, somos capaces de desarrollar proyectos vanguardistas enfocados en el diseño. Cada detalle es pensado para crear ambientes que inspiran y transforman la manera de habitar los espacios.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer: Proceso -->
+    <div class="drawer" id="drawer-proceso">
+        <button class="drawer-close" aria-label="Cerrar">&times;</button>
+        <div class="drawer-content">
+            <span class="drawer-label">Cómo Trabajamos</span>
+            <h2 class="drawer-title">Nuestro Proceso</h2>
+            <div class="drawer-divider"></div>
+
+            <div class="drawer-process-step">
+                <div class="drawer-step-num">01</div>
+                <div>
+                    <h3>Cita y Acuerdo</h3>
+                    <p>A través de nuestro correo de contacto o a través de nuestra línea telefónica, puedes dejar tus datos o tus preguntas y nos comunicaremos contigo en un máximo de 3 días hábiles para platicar tus necesidades y, en caso de ser necesario, agendar una cita.</p>
+                </div>
+            </div>
+
+            <div class="drawer-process-step">
+                <div class="drawer-step-num">02</div>
+                <div>
+                    <h3>Diseño / Look & Feel</h3>
+                    <p>A partir de las necesidades que nos plantean los clientes, generamos algunas ideas y opciones tanto creativas como económicas para que se pueda visualizar de manera más concreta el proyecto. En caso de ser aceptado por el cliente, se podrá continuar con la ejecución.</p>
+                </div>
+            </div>
+
+            <div class="drawer-process-step">
+                <div class="drawer-step-num">03</div>
+                <div>
+                    <h3>Ejecución</h3>
+                    <p>Una vez aprobado el diseño, nuestro equipo de profesionales altamente calificados se encarga de llevar a cabo cada detalle con la precisión y calidad que nos caracteriza, asegurando resultados que superan las expectativas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer: Estadísticas -->
+    <div class="drawer" id="drawer-stats">
+        <button class="drawer-close" aria-label="Cerrar">&times;</button>
+        <div class="drawer-content">
+            <span class="drawer-label">Nuestra Trayectoria</span>
+            <h2 class="drawer-title">Cifras que Hablan</h2>
+            <div class="drawer-divider"></div>
+
+            <div class="drawer-stats-grid">
+                <div class="drawer-stat">
+                    <div class="drawer-stat-number">120+</div>
+                    <div class="drawer-stat-label">Obras Premium Completadas</div>
+                </div>
+                <div class="drawer-stat">
+                    <div class="drawer-stat-number">25+</div>
+                    <div class="drawer-stat-label">Años de Trayectoria</div>
+                </div>
+                <div class="drawer-stat">
+                    <div class="drawer-stat-number">45K+</div>
+                    <div class="drawer-stat-label">m² Construidos</div>
+                </div>
+                <div class="drawer-stat">
+                    <div class="drawer-stat-number">98%</div>
+                    <div class="drawer-stat-label">Satisfacción del Cliente</div>
+                </div>
+                <div class="drawer-stat">
+                    <div class="drawer-stat-number">15+</div>
+                    <div class="drawer-stat-label">Reconocimientos de Diseño</div>
+                </div>
+                <div class="drawer-stat">
+                    <div class="drawer-stat-number">8</div>
+                    <div class="drawer-stat-label">Ciudades con Presencia</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer: Contacto -->
+    <div class="drawer" id="drawer-contacto">
+        <button class="drawer-close" aria-label="Cerrar">&times;</button>
+        <div class="drawer-content">
+            <span class="drawer-label">Contáctanos</span>
+            <h2 class="drawer-title">Inicia tu Proyecto</h2>
+            <div class="drawer-divider"></div>
+
+            <form class="drawer-form" id="contact-form">
+                <div class="form-group">
+                    <label for="contact-name">Nombre Completo</label>
+                    <input type="text" id="contact-name" placeholder="Tu nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Correo Electrónico</label>
+                    <input type="email" id="contact-email" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-phone">Teléfono</label>
+                    <input type="tel" id="contact-phone" placeholder="+52 55 1234 5678">
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Cuéntanos sobre tu proyecto</label>
+                    <textarea id="contact-message" rows="4" placeholder="Describe tu proyecto, necesidades y presupuesto estimado..." required></textarea>
+                </div>
+                <button type="submit" class="form-submit">Enviar Mensaje</button>
+            </form>
+
+            <div class="drawer-contact-info">
+                <p><strong>Email:</strong> contacto@arqvis.com</p>
+                <p><strong>Teléfono:</strong> +52 55 1234 5678</p>
+                <p><strong>Horario:</strong> Lun - Vie, 9:00 - 18:00</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Oficiales de Animación y Scroll Suave vía CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    
+    <!-- Script Principal de Control -->
+    <script src="js/app.js"></script>
+</body>
+</html>

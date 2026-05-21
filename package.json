@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "node-webpmux": "^3.2.1"
+  }
+}

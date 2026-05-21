@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARQVIS | Arquitectura • Diseño • Construcción</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#f2bb91",
+                    "outline-variant": "#50443c",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "error": "#ffb4ab",
+                    "surface-container": "#1e2020",
+                    "outline": "#9d8e83",
+                    "on-secondary": "#313030",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-primary": "#492809",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "on-tertiary": "#303030",
+                    "on-primary-fixed": "#2f1500",
+                    "surface-container-low": "#1a1c1c",
+                    "primary-fixed": "#ffdcc3",
+                    "error-container": "#93000a",
+                    "surface-container-lowest": "#0c0f0e",
+                    "tertiary-container": "#9e9d9d",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "tertiary": "#c8c6c6",
+                    "primary": "#f2bb91",
+                    "primary-container": "#c5936b",
+                    "on-surface": "#e2e2e2",
+                    "surface-container-high": "#282a2a",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "secondary-container": "#474746",
+                    "tertiary-fixed": "#e4e2e1",
+                    "on-tertiary-container": "#353535",
+                    "on-primary-fixed-variant": "#643e1d",
+                    "surface-container-highest": "#333535",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-surface-variant": "#d5c3b8",
+                    "surface-variant": "#333535",
+                    "primary-fixed-dim": "#f2bb91",
+                    "on-background": "#e2e2e2",
+                    "secondary": "#c8c6c5",
+                    "surface": "#121414",
+                    "surface-dim": "#121414",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-primary-container": "#4e2d0d",
+                    "background": "#121414",
+                    "surface-bright": "#383939",
+                    "inverse-on-surface": "#2f3130",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "inverse-primary": "#7f5532",
+                    "inverse-surface": "#e2e2e2",
+                    "on-secondary-fixed-variant": "#474746"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "max-width": "1440px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Montserrat"],
+                    "headline-lg-mobile": ["Montserrat"],
+                    "headline-xl": ["Montserrat"],
+                    "headline-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "300"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #121414; color: #e2e2e2; }
+        .glass { backdrop-filter: blur(20px); background: rgba(18, 20, 20, 0.7); }
+        .bronze-glow { box-shadow: inset 0 0 10px rgba(242, 187, 145, 0.2); }
+        .rim-light { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .shimmer-hover:hover { background: radial-gradient(circle at center, #f2bb91 0%, #c5936b 100%); color: #121414; }
+        .card-zoom img { transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-zoom:hover img { transform: scale(1.08); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #f2bb91; }
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 glass border-b border-primary/20 transition-all duration-500 ease-in-out">
+<div class="flex justify-between items-center max-w-max-width mx-auto px-margin-desktop h-20">
+<div class="font-display-lg text-headline-lg tracking-tighter text-primary">ARQVIS</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors duration-300" href="#proyectos">Proyectos</a>
+<a class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors duration-300" href="#servicios">Servicios</a>
+<a class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors duration-300" href="#nosotros">Nosotros</a>
+<a class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors duration-300" href="#contacto">Contacto</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-none font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary-container transition-all shimmer-hover">
+                Consulta Premium
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<img alt="Luxury Villa Sunset" class="absolute inset-0 w-full h-screen object-cover scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS4d8JZO8z5hb445I86HGx-1O4eLTRXAOj_xWeZk6ZeVtCGmjBsg2AMldFNHH9-gYVGocyA9rS_ZgqXwvVQ79KPdxOeH_UD74pdzHGa2-Wz_IAWIdxwXLVxGevVsJ5957XTG84VDjJggJTP8ykha2-XgWPgfU6iYbcWO3mWbf7vZfGgYwmvkCnioHW5TdbwISFruwnGEMeXFl5nNNLkdyr2yhAwfE65leTYNBzdKJRcZyH6TojCLoL6pMkPQZ5XUC9h7o6uxWRPpQ"/>
+<div class="absolute inset-0 bg-black/50"></div>
+<div class="relative z-10 text-center px-margin-mobile md:px-0">
+<div class="mb-12 flex justify-center">
+<img alt="ARQVIS Logo" class="h-32 md:h-48 drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA90VrMUx2hlSdp7OzWobgMKM-yqmopUsmqUA6UFjzLnpWWE9WbTrDOI9vDIYRvikzGXiNE9jch2V7Wd595OSaBfMvbDA194SG0jElhIoiINPzx9Y1tCFyFnY42D9lJUq7e3uzntVVwlsEJyKk-olr9HqAQqwCjN4bf0yHPedlQ7Mkrzjp-CYQsIya23eX3T3r2UQ6LDWclNTS8jSGfCAtjI8qdtPSnbnrMhVysupRw3OSWDldvHs_c8gIySE-PKDQXIbNuOn2Pn8Y"/>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-4 uppercase tracking-[0.2em]">
+                Arquitectura • Diseño • Construcción
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto mb-10 opacity-90">
+                Creamos espacios contemporáneos con diseño, innovación y exclusividad. La materialización de lo extraordinario.
+            </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<a class="glass border border-primary/40 px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest shimmer-hover transition-all w-full md:w-auto text-center" href="#proyectos">
+                    Ver Proyectos
+                </a>
+<a class="bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest shimmer-hover transition-all w-full md:w-auto text-center" href="#contacto">
+                    Cotizar Proyecto
+                </a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-primary text-4xl">expand_more</span>
+</div>
+</section>
+<!-- Sobre Nosotros -->
+<section class="py-32 bg-surface-container-lowest relative overflow-hidden" id="nosotros">
+<div class="max-w-max-width mx-auto px-margin-desktop grid md:grid-cols-2 gap-20 items-center">
+<div class="space-y-8">
+<h2 class="font-display-lg text-headline-xl text-primary flex items-center gap-4">
+<span class="h-1 w-12 bg-primary"></span>
+                    Legado Estructural
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    En ARQVIS, entendemos la arquitectura como un diálogo entre la forma, la luz y la función. Con más de dos décadas de trayectoria, nuestro estudio se ha especializado en el desarrollo integral de proyectos residenciales y comerciales de alta gama, donde cada línea trazada busca la perfección técnica y la trascendencia estética.
+                </p>
+<div class="grid grid-cols-2 gap-y-12 gap-x-8 pt-8">
+<div class="border-l border-primary/30 pl-6">
+<div class="text-display-lg text-headline-lg text-primary font-bold" data-counter="120">+120</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Proyectos</div>
+</div>
+<div class="border-l border-primary/30 pl-6">
+<div class="text-display-lg text-headline-lg text-primary font-bold" data-counter="25">+25</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Años Exp.</div>
+</div>
+<div class="border-l border-primary/30 pl-6">
+<div class="text-display-lg text-headline-lg text-primary font-bold" data-counter="95">+95%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Satisfacción</div>
+</div>
+<div class="border-l border-primary/30 pl-6">
+<div class="text-display-lg text-headline-lg text-primary font-bold" data-counter="35">+35</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Desarrollos</div>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 border border-primary/20 -z-10 transition-transform group-hover:translate-x-4 group-hover:translate-y-4"></div>
+<img class="w-full aspect-square object-cover grayscale opacity-80" data-alt="Close up architectural detail of a drafting table with high-end blueprints and bronze drafting tools in a dark graphite colored studio. Cinematic lighting from above creates dramatic shadows and emphasizes the texture of the technical drawings. Modern luxury aesthetic with matte black background and metallic accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA90VrMUx2hlSdp7OzWobgMKM-yqmopUsmqUA6UFjzLnpWWE9WbTrDOI9vDIYRvikzGXiNE9jch2V7Wd595OSaBfMvbDA194SG0jElhIoiINPzx9Y1tCFyFnY42D9lJUq7e3uzntVVwlsEJyKk-olr9HqAQqwCjN4bf0yHPedlQ7Mkrzjp-CYQsIya23eX3T3r2UQ6LDWclNTS8jSGfCAtjI8qdtPSnbnrMhVysupRw3OSWDldvHs_c8gIySE-PKDQXIbNuOn2Pn8Y"/>
+</div>
+</div>
+</section>
+<!-- Servicios -->
+<section class="py-32 bg-surface relative" id="servicios">
+<div class="max-w-max-width mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div class="max-w-2xl">
+<h2 class="font-display-lg text-headline-xl text-primary mb-6 uppercase tracking-widest">Servicios Premium</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Soluciones integrales de diseño y ejecución técnica para los proyectos más exigentes.</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest">ESTÁNDAR DE EXCELENCIA</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Service Cards -->
+<div class="group bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden transition-all duration-500 hover:border-primary/50">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">home_work</span>
+<h3 class="font-display-lg text-headline-lg text-on-surface mb-4">Arquitectura Residencial</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Villas y residencias de lujo con enfoque en la privacidad y la conexión con el entorno.</p>
+<img alt="Architectural Texture" class="absolute bottom-0 right-0 w-32 opacity-10 group-hover:opacity-30 transition-opacity grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz60RSZvuMFbFGZDhrnsjVn9Q3qMVk-Zl1HunFb0vqUR7wO3OpOGEAWzjcRn6oZoxrFi7_I2CRgbC__MglM2xh1zQmgzhzwbPcGtM3ftaiR1KkG55HWN4hWDWG27GnE1m6WLgLAAMTG6fdmSQkF8j4WpptgcDj64kUNf5wTENtuXeVYrOFScltqGaKrtYle6hs4ssI9KyNyn_np_Ot4lHSVQO6yUAj6lzOQ1GAENEiKwEDWONeDjBg_yyppre4J81MKtzT61iUteg"/>
+</div>
+<div class="group bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden transition-all duration-500 hover:border-primary/50">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">corporate_fare</span>
+<h3 class="font-display-lg text-headline-lg text-on-surface mb-4">Arquitectura Comercial</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Espacios corporativos y retail diseñados para potenciar la identidad de marca.</p>
+</div>
+<div class="group bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden transition-all duration-500 hover:border-primary/50">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">chair</span>
+<h3 class="font-display-lg text-headline-lg text-on-surface mb-4">Diseño Interior</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Interiorismo curado con materiales nobles y mobiliario de autor.</p>
+</div>
+<div class="group bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden transition-all duration-500 hover:border-primary/50">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">construction</span>
+<h3 class="font-display-lg text-headline-lg text-on-surface mb-4">Construcción</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Gestión de obra con los más altos estándares de calidad y precisión técnica.</p>
+</div>
+<div class="group bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden transition-all duration-500 hover:border-primary/50">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">3d_rotation</span>
+<h3 class="font-display-lg text-headline-lg text-on-surface mb-4">Renderizado 3D</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Visualización fotorrealista para previsualizar cada detalle de su inversión.</p>
+</div>
+<div class="group bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden transition-all duration-500 hover:border-primary/50">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">architecture</span>
+<h3 class="font-display-lg text-headline-lg text-on-surface mb-4">Planos Ejecutivos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Documentación técnica exhaustiva para garantizar una ejecución sin fallos.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Galería -->
+<section class="py-32 bg-surface-container-lowest" id="proyectos">
+<div class="max-w-max-width mx-auto px-margin-desktop">
+<h2 class="font-display-lg text-headline-xl text-primary mb-12 text-center uppercase tracking-[0.3em]">Portafolio</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[300px]">
+<div class="md:col-span-2 md:row-span-2 relative overflow-hidden group card-zoom">
+<img class="w-full h-full object-cover" data-alt="A cinematic interior shot of a minimalist luxury living room at twilight. The space features white marble floors with subtle grey veining, a large bronze-finished chandelier with two tiers of crystals, and floor-to-ceiling windows showing a modern city skyline. The furniture includes a boucle-textured sofa with bronze frames and two charcoal velvet armchairs. Warm, spotlight-driven lighting creates a moody, prestigious atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJbydVymVnRrfw-iZYjpia54U8X4Etk0xxgHNEL9vU1kt34J13R9MMYto3VljVZTG0Ve740phv_5FKNQ31Zv7FOGBfjoSBQH0kZNPccUK24MR4W5gnlDW45ItKK9sVAHlyhKYSohSDgopEJclbN7g9Wic1vpmBeZYNpiIL3QYkRpm8r3byE6w0kA_C5pbf5FHX--tl8fkJGzGj8ovcJsOR2esqObK7Kwa6EG80Mjd2vaf-UBiU1oKUwmKVXpvLjzrcDaSlvV7inyg"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+<span class="font-label-sm text-primary mb-2">CIUDAD DE MÉXICO</span>
+<h4 class="font-display-lg text-headline-lg text-white">Residencia Áurea</h4>
+</div>
+</div>
+<div class="md:col-span-2 relative overflow-hidden group card-zoom">
+<img class="w-full h-full object-cover" data-alt="A modern commercial building exterior at sunrise, showcasing innovative facade design with vertical bronze fins and stone cladding. LED lighting strips are integrated into the architecture, highlighting its sharp geometric volumes. The setting is high-end corporate, with luxury cars parked in front and people in business attire. The light is soft and warm, reflecting off the metallic surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz60RSZvuMFbFGZDhrnsjVn9Q3qMVk-Zl1HunFb0vqUR7wO3OpOGEAWzjcRn6oZoxrFi7_I2CRgbC__MglM2xh1zQmgzhzwbPcGtM3ftaiR1KkG55HWN4hWDWG27GnE1m6WLgLAAMTG6fdmSQkF8j4WpptgcDj64kUNf5wTENtuXeVYrOFScltqGaKrtYle6hs4ssI9KyNyn_np_Ot4lHSVQO6yUAj6lzOQ1GAENEiKwEDWONeDjBg_yyppre4J81MKtzT61iUteg"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+<span class="font-label-sm text-primary mb-2">QUERÉTARO</span>
+<h4 class="font-display-lg text-headline-lg text-white">Corporativo Zenit</h4>
+</div>
+</div>
+<div class="relative overflow-hidden group card-zoom">
+<div class="w-full h-full bg-surface-container-high flex items-center justify-center p-8 border border-outline-variant">
+<p class="text-center italic font-body-md text-on-surface-variant">"La arquitectura es música congelada."</p>
+</div>
+</div>
+<div class="relative overflow-hidden group card-zoom">
+<img class="w-full h-full object-cover" data-alt="An ultra-modern luxury villa situated on a coastal cliff at dusk. The architecture features long cantilevered concrete planes, extensive glass walls, and warm timber accents. A long infinity pool reflects the twilight sky and the warm interior lights of the house. The landscape design includes native coastal plants in minimalist concrete planters. Cinematic wide-angle perspective." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+<span class="font-label-sm text-primary mb-2">COSTA AZUL</span>
+<h4 class="font-display-lg text-headline-lg text-white">Villa Horizonte</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contacto -->
+<section class="py-32 bg-surface" id="contacto">
+<div class="max-w-max-width mx-auto px-margin-desktop grid md:grid-cols-2 gap-20">
+<div>
+<h2 class="font-display-lg text-headline-xl text-primary mb-8 uppercase tracking-widest">Inicie su Legado</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">Agende una sesión de consultoría privada con nuestro equipo de directores para discutir su próximo desarrollo.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 text-on-surface hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-label-sm">Av. Arquitectura 404, Ciudad de México.</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="font-label-sm">info@arqvis.com</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-label-sm">+52 (55) 1234 5678</span>
+</div>
+</div>
+<div class="mt-12 flex gap-4">
+<button class="bg-primary/10 border border-primary text-primary px-8 py-3 font-label-sm flex items-center gap-2 hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">calendar_month</span>
+                        Agendar Cita
+                    </button>
+</div>
+</div>
+<div class="bg-surface-container-high p-10 rim-light">
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary uppercase">Nombre</label>
+<input class="w-full bg-surface border-0 border-b border-outline focus:border-primary focus:ring-0 text-on-surface py-3" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary uppercase">Teléfono</label>
+<input class="w-full bg-surface border-0 border-b border-outline focus:border-primary focus:ring-0 text-on-surface py-3" type="tel"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary uppercase">Correo Electrónico</label>
+<input class="w-full bg-surface border-0 border-b border-outline focus:border-primary focus:ring-0 text-on-surface py-3" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary uppercase">Tipo de Proyecto</label>
+<select class="w-full bg-surface border-0 border-b border-outline focus:border-primary focus:ring-0 text-on-surface py-3">
+<option>Residencial</option>
+<option>Comercial</option>
+<option>Remodelación</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary uppercase">Presupuesto Estimado</label>
+<select class="w-full bg-surface border-0 border-b border-outline focus:border-primary focus:ring-0 text-on-surface py-3">
+<option>USD 100k - 250k</option>
+<option>USD 250k - 500k</option>
+<option>USD 500k+</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary uppercase">Mensaje</label>
+<textarea class="w-full bg-surface border-0 border-b border-outline focus:border-primary focus:ring-0 text-on-surface py-3" rows="3"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 font-label-sm uppercase tracking-widest shimmer-hover" type="submit">Enviar Consulta</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-12 border-t border-outline-variant">
+<div class="max-w-max-width mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="font-display-lg text-headline-md text-primary">ARQVIS</div>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacidad</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Términos</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 ARQVIS Arquitectura &amp; Diseño. Todos los derechos reservados.</p>
+</div>
+</footer>
+<!-- WhatsApp Floating Action Button -->
+<a class="fixed bottom-10 right-10 z-[60] bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform" href="#">
+<svg class="w-10 h-10" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+</svg>
+</a>
+<script>
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+
+        // Simple counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const countTo = parseInt(target.dataset.counter);
+                    let count = 0;
+                    const interval = setInterval(() => {
+                        if (count < countTo) {
+                            count++;
+                            target.innerText = count + (target.innerText.includes('+') ? '+' : (target.innerText.includes('%') ? '%' : ''));
+                        } else {
+                            clearInterval(interval);
+                        }
+                    }, 20);
+                    counterObserver.unobserve(target);
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-counter]').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+    </script>
+</body></html>
